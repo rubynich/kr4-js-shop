@@ -800,3 +800,39 @@ a:hover {
   background-color: #111827;
   border-radius: 8px;
 }
+
+.catalog-filters__field {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+select.catalog-filters__input {
+  background-color: var(--color-bg);
+}
+
+.catalog-count {
+  margin: 0 0 var(--space-md);
+  color: var(--color-muted);
+}
+
+.catalog-empty {
+  padding: var(--space-lg);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  text-align: center;
+  background-color: var(--color-surface);
+}
+
+.catalog-empty[hidden] {
+  display: none;
+}
+
+.product-card__status {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-success);
+}
+
+.product-card__status--out {
+  color: var(--color-danger);
+}

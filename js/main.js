@@ -103,7 +103,7 @@ if (orderDialog) {
   });
 }
 
-document.querySelectorAll('.order-form').forEach((form) => {
+document.querySelectorAll('.order-form:not(#order-form)').forEach((form) => {
   const fields = getFields(form);
 
   fields.forEach((field) => {

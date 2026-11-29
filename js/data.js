@@ -7,7 +7,9 @@ const products = [
     price: 4500,
     discountPercent: 0,
     rating: 4.7,
-    isAvailable: true
+    isAvailable: true,
+    image: 'images/product-1.png',
+    description: 'Полноразмерная клавиатура с цифровым блоком.'
   },
   {
     id: 2,
@@ -16,7 +18,9 @@ const products = [
     price: 11900,
     discountPercent: 0,
     rating: 4.8,
-    isAvailable: true
+    isAvailable: true,
+    image: 'images/product-2.png',
+    description: 'Белая игровая мышь с боковыми кнопками.'
   },
   {
     id: 3,
@@ -25,7 +29,9 @@ const products = [
     price: 3500,
     discountPercent: 17,
     rating: 4.5,
-    isAvailable: true
+    isAvailable: true,
+    image: 'images/product-3.png',
+    description: 'Белая гарнитура с гибким микрофоном.'
   },
   {
     id: 4,
@@ -34,7 +40,9 @@ const products = [
     price: 4900,
     discountPercent: 0,
     rating: 4.4,
-    isAvailable: false
+    isAvailable: false,
+    image: 'images/product-4.png',
+    description: 'Мягкие амбушюры и подсветка логотипа.'
   },
   {
     id: 5,
@@ -43,7 +51,9 @@ const products = [
     price: 1900,
     discountPercent: 5,
     rating: 4.3,
-    isAvailable: true
+    isAvailable: true,
+    image: 'images/product-5.png',
+    description: 'Красная подсветка и дополнительные кнопки.'
   },
   {
     id: 6,
@@ -52,6 +62,8 @@ const products = [
     price: 1500,
     discountPercent: 0,
     rating: 4.2,
-    isAvailable: false
+    isAvailable: false,
+    image: 'images/product-6.png',
+    description: 'Проводная мышь с RGB-подсветкой.'
   }
 ];
