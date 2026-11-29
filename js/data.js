@@ -65,5 +65,27 @@ const products = [
     isAvailable: false,
     image: 'images/product-6.png',
     description: 'Проводная мышь с RGB-подсветкой.'
+  },
+  {
+    id: 7,
+    title: 'Механическая клавиатура компактная',
+    category: 'keyboards',
+    price: 6200,
+    discountPercent: 10,
+    rating: 4.6,
+    isAvailable: true,
+    image: 'images/product-1.png',
+    description: 'Компактная клавиатура без цифрового блока.'
+  },
+  {
+    id: 8,
+    title: 'Беспроводная мышь Light',
+    category: 'mice',
+    price: 2900,
+    discountPercent: 0,
+    rating: 4.4,
+    isAvailable: true,
+    image: 'images/product-2.png',
+    description: 'Лёгкая беспроводная мышь для работы и игр.'
   }
 ];

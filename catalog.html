@@ -4,17 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Каталог товаров учебного интернет-магазина: шесть карточек, категории и блок фильтров.">
+    <meta name="description" content="Каталог товаров учебного интернет-магазина: карточки из JavaScript, поиск, категории и сортировка.">
     <title>Каталог товаров — Учебный интернет-магазин</title>
     <script>document.documentElement.classList.add('js');</script>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
     <script src="js/data.js" defer></script>
     <script src="js/main.js" defer></script>
+    <script src="js/cart.js" defer></script>
     <script src="js/catalog.js" defer></script>
     <meta property="og:type" content="website">
     <meta property="og:title" content="Каталог товаров — Учебный интернет-магазин">
-    <meta property="og:description" content="Каталог товаров учебного интернет-магазина: шесть карточек, категории и блок фильтров.">
+    <meta property="og:description" content="Каталог товаров учебного интернет-магазина: карточки из JavaScript, поиск, категории и сортировка.">
 </head>
 
 <body>
@@ -42,6 +43,9 @@
                     </li>
                     <li class="site-nav__item">
                         <a class="site-nav__link" href="order.html">Заявка</a>
+                    </li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="cart.html">Корзина <span class="cart-count" data-cart-count>0</span></a>
                     </li>
                     <li class="site-nav__item">
                         <a class="site-nav__link" href="contacts.html">Контакты</a>
@@ -100,6 +104,7 @@
             <section class="catalog-layout__products" aria-labelledby="catalog-list-title">
                 <h2 id="catalog-list-title">Список товаров</h2>
                 <p class="catalog-count" aria-live="polite"></p>
+                <p class="cart-message" aria-live="polite" data-cart-message></p>
                 <p class="catalog-empty" hidden>По выбранным условиям товары не найдены.</p>
                 <div class="products-grid" data-products-container></div>
             </section>

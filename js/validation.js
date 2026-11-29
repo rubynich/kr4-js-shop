@@ -81,7 +81,7 @@ if (orderForm) {
     };
 
     console.log('Форма прошла учебную проверку; данные не отправлены.');
-    formMessage.textContent = 'Форма прошла учебную проверку. Данные не отправлены.';
+    formMessage.textContent = 'Заявка подготовлена.';
     orderForm.reset();
   });
 
