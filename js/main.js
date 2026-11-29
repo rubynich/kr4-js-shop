@@ -182,26 +182,25 @@ if (navToggle && siteNav) {
 
 
 console.log('Файл main.js подключён');
-console.log(product);
-console.table(product);
+console.table(products);
 
-// Только форматирование: на вход число, на выход строка.
+// ===============================
+// ПР №15: форматирование и расчёт цены (работают с одним товаром)
+// ===============================
+
 function formatPrice(price) {
   return `${price} руб.`;
 }
 
-// Размер скидки в рублях.
 function calculateDiscount(price, discountPercent) {
   return price * discountPercent / 100;
 }
 
-// Цена после скидки (число).
 function calculateFinalPrice(price, discountPercent) {
   const discountValue = calculateDiscount(price, discountPercent);
   return price - discountValue;
 }
 
-// Статус товара по свойству isAvailable.
 function getProductStatus(product) {
   if (product.isAvailable) {
     return 'В наличии';
@@ -210,7 +209,6 @@ function getProductStatus(product) {
   return 'Нет в наличии';
 }
 
-// Краткое описание: название, итоговая цена, статус.
 function createProductSummary(product) {
   const finalPrice = calculateFinalPrice(product.price, product.discountPercent);
   const status = getProductStatus(product);
@@ -218,32 +216,132 @@ function createProductSummary(product) {
   return `${product.title}: ${formatPrice(finalPrice)}, статус: ${status}.`;
 }
 
+
+
+
+
+
+
+
+
+// Названия всех товаров (map).
+function getProductTitles(products) {
+  return products.map((product) => product.title);
+}
+
+// Только товары в наличии (filter).
+function getAvailableProducts(products) {
+  return products.filter((product) => product.isAvailable);
+}
+
+// Поиск по названию без учёта регистра.
+function searchProducts(products, query) {
+  const normalizedQuery = query.trim().toLowerCase();
+
+  if (normalizedQuery === '') {
+    return products;
+  }
+
+  return products.filter((product) => {
+    return product.title.toLowerCase().includes(normalizedQuery);
+  });
+}
+
+// Фильтр по категории ('all' — без фильтра).
+function filterProductsByCategory(products, category) {
+  if (category === 'all') {
+    return products;
+  }
+
+  return products.filter((product) => {
+    return product.category === category;
+  });
+}
+
+// Сортировка по цене. Работаем с копией, исходный массив не меняется.
+function sortProductsByPrice(products, direction = 'asc') {
+  const productsCopy = [...products];
+
+  if (direction === 'desc') {
+    return productsCopy.sort((a, b) => b.price - a.price);
+  }
+
+  return productsCopy.sort((a, b) => a.price - b.price);
+}
+
+// Поиск товара по id (find). Если не найден, вернётся undefined.
+function findProductById(products, id) {
+  return products.find((product) => product.id === id);
+}
+
+// Общая стоимость (reduce).
+function calculateTotalPrice(products) {
+  return products.reduce((sum, product) => {
+    return sum + product.price;
+  }, 0);
+}
+
+// Количество товаров в наличии.
+function countAvailableProducts(products) {
+  return products.filter((product) => product.isAvailable).length;
+}
+
+// Средняя цена (с защитой от пустого массива).
+function calculateAveragePrice(products) {
+  if (products.length === 0) {
+    return 0;
+  }
+
+  const totalPrice = calculateTotalPrice(products);
+  return Math.round(totalPrice / products.length);
+}
+
+// Поиск + фильтр + сортировка вместе: основа будущего каталога.
+function getPreparedProducts(products, query, category, sortDirection) {
+  let result = [...products];
+
+  result = searchProducts(result, query);
+  result = filterProductsByCategory(result, category);
+  result = sortProductsByPrice(result, sortDirection);
+
+  return result;
+}
+
 // Проверка функций в консоли.
-console.log(formatPrice(product.price));
-console.log(calculateDiscount(product.price, product.discountPercent));
-console.log(calculateFinalPrice(product.price, product.discountPercent));
-console.log(getProductStatus(product));
+console.log(createProductSummary(products[0]));
+console.log(getProductTitles(products));
+console.table(getAvailableProducts(products));
+console.table(searchProducts(products, 'игров'));
+console.table(filterProductsByCategory(products, 'keyboards'));
+console.table(sortProductsByPrice(products, 'asc'));
+console.table(sortProductsByPrice(products, 'desc'));
 
-const productSummary = createProductSummary(product);
-console.log(productSummary);
+const selectedProduct = findProductById(products, 3);
+if (selectedProduct) {
+  console.log(`Найден товар: ${selectedProduct.title}`);
+} else {
+  console.log('Товар не найден');
+}
 
-// Операторы сравнения и логические операторы (требуются по заданию).
-const hasDiscount = product.discountPercent > 0;
-const canBuy = product.price > 0 && product.isAvailable;
-console.log('Есть скидка:', hasDiscount);
-console.log('Можно купить:', canBuy);
-console.log('Это клавиатура:', product.category === 'keyboards');
+console.log('Общая стоимость:', calculateTotalPrice(products));
+console.log('В наличии:', countAvailableProducts(products));
+console.log('Средняя цена:', calculateAveragePrice(products));
+console.table(getPreparedProducts(products, 'игров', 'mice', 'asc'));
 
-// Безопасный вывод на страницу через textContent.
+// Вывод краткой статистики на страницу через textContent.
 const messageElement = document.querySelector('.js-message');
 const productOutputElement = document.querySelector('.product-output');
 
-// Проверки нужны, потому что main.js подключён на всех страницах,
-// а этих элементов нет нигде, кроме index.html.
 if (messageElement) {
-  messageElement.textContent = 'JavaScript подключён корректно.';
+  messageElement.textContent = 'Массив товаров и функции обработки данных подключены.';
 }
 
 if (productOutputElement) {
-  productOutputElement.textContent = productSummary;
+  productOutputElement.textContent = [
+    `Всего товаров: ${products.length}`,
+    `Товаров в наличии: ${countAvailableProducts(products)}`,
+    `Общая стоимость: ${formatPrice(calculateTotalPrice(products))}`,
+    `Средняя цена: ${formatPrice(calculateAveragePrice(products))}`,
+    `Результатов поиска "игров": ${searchProducts(products, 'игров').length}`
+  ].join('\n');
 }
